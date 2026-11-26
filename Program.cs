@@ -44,5 +44,12 @@ group.MapPut("/{id:guid}", (Guid id, Entry value) =>
     return entries.TryUpdate(id, value, old) ? Results.NoContent() : Results.Conflict();
 });
 group.MapDelete("/{id:guid}", (Guid id) => entries.TryRemove(id, out _) ? Results.NoContent() : Results.NotFound());
+group.MapGet("/report", (DateOnly from) =>
+{
+    var days = Enumerable.Range(0,7).Select(offset => from.AddDays(offset));
+    var rows = days.Select(day => new { day, total = entries.Values.Where(v => v.Date == day).Sum(v => v.Amount) }).ToList();
+    var csv = "day,total\n" + string.Join("\n", rows.Select(r => FormattableString.Invariant($"{r.day:yyyy-MM-dd},{r.total}")));
+    return Results.Text(csv + FormattableString.Invariant($"\nWeek,{rows.Sum(r => r.total)}\n"), "text/csv");
+});
 app.Run();
 record Credentials(string Login, string Password);
