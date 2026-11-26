@@ -28,5 +28,21 @@ app.MapPost("/login", async (Credentials c, HttpContext http) =>
 });
 app.MapPost("/logout", async (HttpContext http) => await http.SignOutAsync());
 var group = app.MapGroup("/revenue").RequireAuthorization();
+group.MapGet("/", () => entries.ToArray());
+group.MapGet("/{id:guid}", (Guid id) => entries.TryGetValue(id, out var value) ? Results.Ok(value) : Results.NotFound());
+group.MapPost("/", (Entry value) =>
+{
+    if (!value.Valid()) return Results.BadRequest();
+    var id = Guid.NewGuid();
+    entries[id] = value;
+    return Results.Created("/revenue/" + id, new { id, value });
+});
+group.MapPut("/{id:guid}", (Guid id, Entry value) =>
+{
+    if (!value.Valid()) return Results.BadRequest();
+    if (!entries.TryGetValue(id, out var old)) return Results.NotFound();
+    return entries.TryUpdate(id, value, old) ? Results.NoContent() : Results.Conflict();
+});
+group.MapDelete("/{id:guid}", (Guid id) => entries.TryRemove(id, out _) ? Results.NoContent() : Results.NotFound());
 app.Run();
 record Credentials(string Login, string Password);
