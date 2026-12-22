@@ -1,0 +1,460 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Receitas com autenticação",
+    "description": "Cadastre o usuário, faça login e conserve o cookie. Registre o corte, confira o relatório da semana e encerre a sessão."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:19663",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/register": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Criar conta",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "login": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                }
+              },
+              "example": {
+                "login": "ana",
+                "password": "<use-um-valor-local>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Iniciar sessão",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "login": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                }
+              },
+              "example": {
+                "login": "ana",
+                "password": "<use-um-valor-local>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/revenue": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Criar registro",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        },
+                        "amount": {
+                          "type": "integer"
+                        },
+                        "payment": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": "62e8349d-6557-4f8d-87f0-4949b76f8893",
+                  "value": {
+                    "title": "Corte",
+                    "date": "2026-01-05",
+                    "amount": 30,
+                    "payment": "card"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  },
+                  "payment": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Corte",
+                "date": "2026-01-05",
+                "amount": 30,
+                "payment": "card"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Listar registros",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "date": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "integer"
+                          },
+                          "payment": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "key": "62e8349d-6557-4f8d-87f0-4949b76f8893",
+                    "value": {
+                      "title": "Corte",
+                      "date": "2026-01-05",
+                      "amount": 30,
+                      "payment": "card"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      }
+    },
+    "/revenue/{id}": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "payment": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "title": "Corte",
+                  "date": "2026-01-05",
+                  "amount": 30,
+                  "payment": "card"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Atualizar dados",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "acesso": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  },
+                  "payment": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Corte",
+                "date": "2026-01-05",
+                "amount": 30,
+                "payment": "card"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Remover registro",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      }
+    },
+    "/revenue/report": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Exportar os sete dias em CSV",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "day,total\n2026-01-05,30\n2026-01-06,0\n2026-01-07,0\n2026-01-08,0\n2026-01-09,0\n2026-01-10,0\n2026-01-11,0\nWeek,30\n"
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-01-05",
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      }
+    },
+    "/logout": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Encerrar sessão",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "acesso": {
+        "type": "apiKey",
+        "name": ".AspNetCore.Cookies",
+        "in": "cookie"
+      }
+    }
+  }
+}
